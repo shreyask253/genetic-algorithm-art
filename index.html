@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genetic Algorithm Art — Evolving Paintings</title>
+    <meta name="description" content="Watch a genetic algorithm evolve abstract art in real-time, purely in the browser. No API keys needed.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── Header ─────────────────────────────────────────────────────────── -->
+    <header>
+        <div class="header-brand">
+            <span class="logo" aria-hidden="true">🧬</span>
+            <h1>Genetic Art</h1>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-pill" title="Current generation">
+                <span class="stat-label">Gen</span>
+                <span class="stat-value mono" id="gen-counter">0</span>
+            </div>
+            <div class="stat-pill primary" title="Best individual fitness">
+                <span class="stat-label">Best</span>
+                <span class="stat-value mono" id="fitness-display">0.0%</span>
+            </div>
+            <div class="stat-pill secondary" title="Average population fitness">
+                <span class="stat-label">Avg</span>
+                <span class="stat-value mono" id="avg-fitness-display">0.0%</span>
+            </div>
+            <div class="mode-badge" id="mode-label">🎨 Aesthetic Mode</div>
+        </div>
+    </header>
+
+    <!-- ── Main ───────────────────────────────────────────────────────────── -->
+    <main>
+
+        <!-- Left: best-individual canvas -->
+        <section class="canvas-section" aria-label="Best individual">
+            <div class="canvas-wrapper">
+                <canvas id="main-canvas" aria-label="Best evolved painting"></canvas>
+                <div class="fitness-bar-container">
+                    <div class="fitness-bar-track">
+                        <div class="fitness-bar-fill" id="fitness-bar-fill"></div>
+                    </div>
+                    <span class="fitness-bar-label" id="status-text">Initializing…</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: population grid + chart -->
+        <aside class="right-panel" aria-label="Population and statistics">
+
+            <div class="panel grid-panel">
+                <div class="panel-header">
+                    <span class="panel-title">Population</span>
+                    <span class="panel-subtitle mono">24 individuals</span>
+                </div>
+                <div class="population-grid" id="population-grid" aria-label="Population thumbnails"></div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <span class="panel-title">Fitness History</span>
+                    <div class="chart-legend" aria-label="Chart legend">
+                        <span class="legend-item primary">● Best</span>
+                        <span class="legend-item secondary">● Avg</span>
+                    </div>
+                </div>
+                <div class="chart-container" id="chart-container" aria-label="Fitness chart"></div>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- ── Controls footer ────────────────────────────────────────────────── -->
+    <footer class="controls" aria-label="Controls">
+
+        <!-- Playback -->
+        <div class="control-group">
+            <button class="btn btn-primary" id="play-btn" aria-label="Play or pause evolution">▶ Play</button>
+            <button class="btn btn-ghost"   id="reset-btn"  aria-label="Reset population">↺ Reset</button>
+            <button class="btn btn-ghost"   id="export-btn" aria-label="Export best painting as PNG">↓ Export PNG</button>
+        </div>
+
+        <div class="control-divider" aria-hidden="true"></div>
+
+        <!-- Parameter sliders -->
+        <div class="control-group">
+            <div class="slider-control">
+                <label for="mutation-slider">Mutation</label>
+                <input type="range" id="mutation-slider"
+                       min="0.01" max="0.30" step="0.01" value="0.05"
+                       aria-label="Mutation rate">
+                <span class="slider-value" id="mutation-value">5%</span>
+            </div>
+            <div class="slider-control">
+                <label for="speed-slider">Speed</label>
+                <input type="range" id="speed-slider"
+                       min="1" max="20" step="1" value="5"
+                       aria-label="Evolution speed (generations per frame)">
+                <span class="slider-value" id="speed-value">5×</span>
+            </div>
+        </div>
+
+        <div class="control-divider" aria-hidden="true"></div>
+
+        <!-- Mode switch -->
+        <div class="control-group">
+            <div class="mode-switcher" role="group" aria-label="Fitness mode">
+                <button class="mode-btn active" id="mode-aesthetic">🎨 Aesthetic</button>
+                <button class="mode-btn"        id="mode-target">🖼️ Target Image</button>
+            </div>
+            <!-- Hidden file input + preview -->
+            <input type="file" id="target-upload" accept="image/*"
+                   style="display:none" aria-label="Upload target image">
+            <img id="target-preview" alt="Target image preview" style="display:none">
+        </div>
+
+    </footer>
+
+    <!-- ── Scripts (order matters — dependencies first) ───────────────────── -->
+    <script src="genome.js"></script>
+    <script src="fitness.js"></script>
+    <script src="genetics.js"></script>
+    <script src="renderer.js"></script>
+    <script src="chart.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
